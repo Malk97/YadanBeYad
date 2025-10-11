@@ -1,0 +1,28 @@
+from django.db import models
+from organizations_app.models import Organization
+from volunteers_app.models import Volunteer
+#task_app
+# Create your models here.
+
+class Task(models.Model):
+    organization = models.ForeignKey(Organization, on_delete=models.CASCADE)
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+    required_skills = models.TextField()
+    duration_estimate = models.IntegerField()
+    is_remote = models.BooleanField(default=False)
+    status = models.CharField(max_length=50)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+
+class TaskApplication(models.Model):
+    task = models.ForeignKey(Task, on_delete=models.CASCADE)
+    volunteer = models.ForeignKey(Volunteer, on_delete=models.CASCADE)
+    status = models.CharField(max_length=50)
+    applied_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.volunteer.user.username} -> {self.task.title}"
