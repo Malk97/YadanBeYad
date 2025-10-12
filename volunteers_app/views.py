@@ -1,15 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from .forms import VolunteerProfileForm, ApplicationForm
 from .models import Volunteer
 from tasks_app.models import Task, TaskApplication
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .forms import VolunteerProfileForm
+from .forms import VolunteerSignupForm
 
 def signup_volunteer(request):
     if request.method == 'POST':
-        form = VolunteerProfileForm(request.POST)
+        form = VolunteerSignupForm(request.POST)
         username = request.POST['username']
         email = request.POST['email']
         password1 = request.POST['password1']
@@ -31,21 +30,21 @@ def signup_volunteer(request):
         volunteer.save()
 
         messages.success(request, "Volunteer account created successfully")
-        return redirect('login_volunteer')
+        return redirect('login', role='volunteer')
 
-    form = VolunteerProfileForm()
+    form = VolunteerSignupForm()
     return render(request, 'accounts_app/signup_volunteer.html', {'form': form})
 
 @login_required
 def profile_view(request):
     volunteer, _ = Volunteer.objects.get_or_create(user=request.user)
     if request.method == 'POST':
-        form = VolunteerProfileForm(request.POST, instance=volunteer)
+        form = VolunteerSignupForm(request.POST, instance=volunteer)
         if form.is_valid():
             form.save()
             return redirect('volunteer_profile')
     else:
-        form = VolunteerProfileForm(instance=volunteer)
+        form = VolunteerSignupForm(instance=volunteer)
     return render(request, 'volunteers_app/edit_profile.html', {'form': form})
 
 @login_required

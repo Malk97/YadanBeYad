@@ -29,7 +29,7 @@ def signup_organization(request):
         org.save()
 
         messages.success(request, "Organization account created successfully")
-        return redirect('login_organization')
+        return redirect('login', role='organization')
 
     form = OrganizationSignupForm()
     return render(request, 'accounts_app/signup_organization.html', {'form': form})
