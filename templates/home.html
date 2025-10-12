@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YadanBeYad - Connect & Volunteer</title>
+</head>
+<body>
+  <h1>Welcome to YadanBeYad 🤝</h1>
+  <p>Join as a Volunteer or an Organization</p>
+  <p>please choose which role are you</p>
+
+<div>
+  <h3>For Organization</h3>
+  <a href="{% url 'login_organization' %}">Login</a>
+  <a href="{% url 'signup_organization' %}">Sign Up</a>
+</div>
+
+<div>
+  <h3>For Volunteer</h3>
+  <a href="{% url 'login_volunteer' %}">Login</a>
+  <a href="{% url 'signup_volunteer' %}">Sign Up</a>
+</div>
+
+
+  
+</body>
+</html>

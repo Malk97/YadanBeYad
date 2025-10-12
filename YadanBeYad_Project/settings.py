@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'volunteers_app.apps.VolunteersAppConfig',
     'organizations_app.apps.OrganizationsAppConfig',
     'tasks_app.apps.TasksAppConfig',
+    "accounts_app",
 ]
 
 MIDDLEWARE = [

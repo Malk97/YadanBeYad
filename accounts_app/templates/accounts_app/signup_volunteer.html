@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Sign Up as Volunteer</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <label>Username:</label><br>
+  <input type="text" name="username" required><br><br>
+
+  <label>Email:</label><br>
+  <input type="email" name="email" required><br><br>
+
+  <label>Password:</label><br>
+  <input type="password" name="password1" required><br><br>
+
+  <label>Confirm Password:</label><br>
+  <input type="password" name="password2" required><br><br>
+
+  <label>Skills:</label><br>
+  <textarea name="skills" placeholder="Enter your skills"></textarea><br><br>
+
+  <label>Availability:</label><br>
+  <input type="text" name="availability" placeholder="e.g., weekends, weekdays"><br><br>
+
+  <button type="submit">Sign Up</button>
+</form>
+
+<p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+{% endblock %}

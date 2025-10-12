@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ volunteer.user.username }}</h2>
+
+<h3>Your Info</h3>
+<p><strong>Skills:</strong> {{ volunteer.skills }}</p>
+<p><strong>Availability:</strong> {{ volunteer.availability }}</p>
+
+<hr>
+
+<h3>Available Tasks</h3>
+<ul>
+  {% for task in available_tasks %}
+    <li>{{ task.title }} - {{ task.organization.org_name }}
+        <a href="{% url 'apply_task' task.id %}">Apply</a>
+    </li>
+  {% empty %}
+    <li>No available tasks right now.</li>
+  {% endfor %}
+</ul>
+
+<hr>
+
+<h3>Your Applications</h3>
+<ul>
+  {% for app in applications %}
+    <li>{{ app.task.title }} — Status: {{ app.status }}</li>
+  {% empty %}
+    <li>You haven't applied for any tasks yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
