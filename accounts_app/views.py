@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password, ValidationError
 from volunteers_app.models import Volunteer
 from organizations_app.models import Organization
+from .forms import OrganizationSignupForm, VolunteerSignupForm
 from django import forms
 
 # ---------- LOGIN ----------
@@ -32,31 +33,11 @@ def login_view(request, role):
 
     return render(request, 'accounts_app/login.html', {'role': role})
 
-
 # ---------- LOGOUT ----------
 def logout_view(request):
     logout(request)
     return redirect('home')
 
-
-# ---------- FORMS ----------
-class OrganizationSignupForm(forms.Form):
-    org_name = forms.CharField()
-    username = forms.CharField()
-    email = forms.EmailField(required=False)
-    password1 = forms.CharField(widget=forms.PasswordInput)
-    password2 = forms.CharField(widget=forms.PasswordInput)
-
-class VolunteerSignupForm(forms.Form):
-    username = forms.CharField()
-    email = forms.EmailField(required=False)
-    password1 = forms.CharField(widget=forms.PasswordInput)
-    password2 = forms.CharField(widget=forms.PasswordInput)
-    skills = forms.CharField(widget=forms.Textarea, required=False)
-    availability = forms.CharField(required=False)
-
-
-# ---------- ORGANIZATION SIGNUP ----------
 def signup_organization(request):
     if request.method == 'POST':
         form = OrganizationSignupForm(request.POST)
@@ -64,59 +45,34 @@ def signup_organization(request):
             org_name = form.cleaned_data['org_name']
             username = form.cleaned_data['username']
             email = form.cleaned_data.get('email', '')
-            p1 = form.cleaned_data['password1']
-            p2 = form.cleaned_data['password2']
+            password = form.cleaned_data['password1']
 
-            # ---- Validations ----
-            if User.objects.filter(username=username).exists():
-                form.add_error('username', "Username already exists.")
-            if p1 != p2:
-                form.add_error('password2', "Passwords do not match.")
-            try:
-                validate_password(p1)
-            except ValidationError as e:
-                form.add_error('password1', e)
+            user = User.objects.create_user(username=username, email=email, password=password)
 
-            # ---- Create user & organization ----
-            if not form.errors:
-                user = User.objects.create_user(username=username, email=email, password=p1)
-                Organization.objects.create(user=user, org_name=org_name)
-                messages.success(request, f"Organization '{org_name}' created successfully!")
-                return redirect('login', role='organization')
+            messages.success(request, f"Organization account '{org_name}' created successfully.")
+            return redirect('login', role='organization')
     else:
         form = OrganizationSignupForm()
 
     return render(request, 'accounts_app/signup_organization.html', {'form': form})
 
-
-# ---------- VOLUNTEER SIGNUP ----------
 def signup_volunteer(request):
     if request.method == 'POST':
         form = VolunteerSignupForm(request.POST)
         if form.is_valid():
             username = form.cleaned_data['username']
             email = form.cleaned_data.get('email', '')
-            p1 = form.cleaned_data['password1']
-            p2 = form.cleaned_data['password2']
+            password = form.cleaned_data['password1']
             skills = form.cleaned_data.get('skills', '')
             availability = form.cleaned_data.get('availability', '')
 
-            # ---- Validations ----
-            if User.objects.filter(username=username).exists():
-                form.add_error('username', "Username already exists.")
-            if p1 != p2:
-                form.add_error('password2', "Passwords do not match.")
-            try:
-                validate_password(p1)
-            except ValidationError as e:
-                form.add_error('password1', e)
+            user = User.objects.create_user(username=username, email=email, password=password)
 
-            # ---- Create user & volunteer ----
-            if not form.errors:
-                user = User.objects.create_user(username=username, email=email, password=p1)
-                Volunteer.objects.create(user=user, skills=skills, availability=availability)
-                messages.success(request, f"Volunteer '{username}' created successfully!")
-                return redirect('login', role='volunteer')
+            # إنشاء الـ Volunteer وربطه بالمستخدم
+            Volunteer.objects.create(user=user, skills=skills, availability=availability)
+
+            messages.success(request, f"Volunteer account '{username}' created successfully.")
+            return redirect('login', role='volunteer')
     else:
         form = VolunteerSignupForm()
 
