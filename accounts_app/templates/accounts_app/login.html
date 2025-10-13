@@ -1,15 +1,49 @@
-<h2>Login as {{ role|title }}</h2>
-<form method="post">
-  {% csrf_token %}
-  <label>Username:</label>
-  <input type="text" name="username" required><br>
-  <label>Password:</label>
-  <input type="password" name="password" required><br>
-  <button type="submit">Login</button>
-</form>
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <h2>Login as {{ role|title }}</h2>
 
-{% if role == 'volunteer' %}
-<p>Don't have an account? <a href="{% url 'signup_volunteer' %}">Sign up as Volunteer</a></p>
-{% elif role == 'organization' %}
-<p>Don't have an account? <a href="{% url 'signup_organization' %}">Sign up as Organization</a></p>
-{% endif %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="error-message">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if form.non_field_errors %}
+    <div class="nonfield-errors">
+      {% for err in form.non_field_errors %}
+        <div class="error-message">{{ err }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <label>Username:</label>
+    <input type="text" name="username" value="{{ form.username.value|default:'' }}" required>
+    {% if form.username.errors %}
+      {% for err in form.username.errors %}
+        <span class="field-error">{{ err }}</span>
+      {% endfor %}
+    {% endif %}
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+    {% if form.password.errors %}
+      {% for err in form.password.errors %}
+        <span class="field-error">{{ err }}</span>
+      {% endfor %}
+    {% endif %}
+
+    <button type="submit">Login</button>
+  </form>
+
+  {% if role == 'volunteer' %}
+    <p>Don’t have an account? <a href="{% url 'signup_volunteer' %}">Sign up as Volunteer</a></p>
+  {% elif role == 'organization' %}
+    <p>Don’t have an account? <a href="{% url 'signup_organization' %}">Sign up as Organization</a></p>
+  {% endif %}
+</div>
+{% endblock %}

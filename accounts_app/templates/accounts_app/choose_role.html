@@ -1,9 +1,0 @@
-{% extends 'base.html' %}
-{% block content %}
-<h2>Welcome to YadanBeYad</h2>
-<p>Please select who you are:</p>
-<div style="margin-top: 20px;">
-  <a href="{% url 'signup_volunteer' %}">I am a Volunteer</a><br>
-  <a href="{% url 'signup_organization' %}?role=organization">I am an Organization</a>
-</div>
-{% endblock %}

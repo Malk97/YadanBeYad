@@ -1,31 +1,73 @@
 {% extends 'base.html' %}
-
+{% load static %}
 {% block content %}
-<h2>Sign Up as Organization</h2>
+<div class="container">
+  <h2>Sign Up as Organization</h2>
 
-<form method="post">
-  {% csrf_token %}
+  {# --- Show global messages (from views) --- #}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="error-message">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
 
-  <label>Username:</label><br>
-  <input type="text" name="username" required><br><br>
+  {# --- Show general form-level errors --- #}
+  {% if form.non_field_errors %}
+    <div class="nonfield-errors">
+      {% for err in form.non_field_errors %}
+        <div class="error-message">{{ err }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
 
-  <label>Email:</label><br>
-  <input type="email" name="email" required><br><br>
+  <form method="post" novalidate>
+    {% csrf_token %}
 
-  <label>Password:</label><br>
-  <input type="password" name="password1" required><br><br>
+    <label>Organization Name:</label>
+    <input type="text" name="org_name" value="{{ form.org_name.value|default:'' }}" required>
+    {% if form.org_name.errors %}
+      {% for err in form.org_name.errors %}
+        <span class="field-error">{{ err }}</span>
+      {% endfor %}
+    {% endif %}
 
-  <label>Confirm Password:</label><br>
-  <input type="password" name="password2" required><br><br>
+    <label>Username:</label>
+    <input type="text" name="username" value="{{ form.username.value|default:'' }}" required>
+    {% if form.username.errors %}
+      {% for err in form.username.errors %}
+        <span class="field-error">{{ err }}</span>
+      {% endfor %}
+    {% endif %}
 
-  <label>Organization Name:</label><br>
-  <input type="text" name="org_name" required><br><br>
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ form.email.value|default:'' }}" required>
+    {% if form.email.errors %}
+      {% for err in form.email.errors %}
+        <span class="field-error">{{ err }}</span>
+      {% endfor %}
+    {% endif %}
 
-  <label>Description:</label><br>
-  <textarea name="description" placeholder="Describe your organization"></textarea><br><br>
+    <label>Password:</label>
+    <input type="password" name="password1" required>
+    {% if form.password1.errors %}
+      {% for err in form.password1.errors %}
+        <span class="field-error">{{ err }}</span>
+      {% endfor %}
+    {% endif %}
 
-  <button type="submit">Sign Up</button>
-</form>
+    <label>Confirm Password:</label>
+    <input type="password" name="password2" required>
+    {% if form.password2.errors %}
+      {% for err in form.password2.errors %}
+        <span class="field-error">{{ err }}</span>
+      {% endfor %}
+    {% endif %}
 
-<p>Already have an account? <a href="{% url 'login' 'organization' %}">Login here</a></p>
+    <div class="small-note">Passwords must match and be at least 8 characters long.</div>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p>Already have an account? <a href="{% url 'login' 'organization' %}">Login here</a></p>
+</div>
 {% endblock %}

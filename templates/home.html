@@ -1,26 +1,54 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YadanBeYad - Connect & Volunteer</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
 </head>
 <body>
-  <h1>Welcome to YadanBeYad 🤝</h1>
-  <p>Join as a Volunteer or an Organization</p>
-  <p>please choose which role are you</p>
 
-<div>
-  <h3>For Organization</h3>
-<a href="{% url 'login' 'organization' %}">Login</a>
-<a href="{% url 'signup_organization' %}">Sign Up</a>
-</div>
+  <header class="navbar">
+    <div class="logo">Yadan<span>BeYad</span></div>
+    <nav>
+      <a href="{% url 'home' %}">Home</a> 
+    </nav>
+  </header>
 
-<div>
-  <h3>For Volunteer</h3>
-<a href="{% url 'login' 'volunteer' %}">Login</a>
-<a href="{% url 'signup_volunteer' %}">Sign Up</a>
-</div>
+  <main class="main-content">
+    <div class="section-container">
 
+      <!-- Organization Section -->
+      <div class="section-card">
+        <div class="tag">ORGANIZATION</div>
+        <h2>For <span>Organizations</span></h2>
+        <p>Connect with volunteers, manage projects, and make social impact effortlessly.</p>
+        <a href="{% url 'login' 'organization' %}" class="btn">Login</a>
+        <p class="small-text">
+          Don’t have an account?
+          <a href="{% url 'signup_organization' %}" class="link-green">Sign up</a>
+        </p>
+      </div>
 
-  
+      <!-- Volunteer Section -->
+      <div class="section-card">
+        <div class="tag">VOLUNTEER</div>
+        <h2>For <span>Volunteers</span></h2>
+        <p>Find opportunities, contribute your skills, and make a difference today.</p>
+        <a href="{% url 'login' 'volunteer' %}" class="btn">Login</a>
+        <p class="small-text">
+          Don’t have an account?
+          <a href="{% url 'signup_volunteer' %}" class="link-green">Sign up</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    © 2025 YadanBeYad — Connect & Volunteer
+  </footer>
+
 </body>
 </html>
