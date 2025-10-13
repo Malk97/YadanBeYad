@@ -1,0 +1,17 @@
+<h1>Edit Profile</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <label>Organization Name:</label><br>
+  <input type="text" name="org_name" value="{{ organization.org_name }}"><br>
+
+  <label>Description:</label><br>
+  <textarea name="description">{{ organization.description }}</textarea><br>
+
+  <label>Contact Email:</label><br>
+  <input type="email" name="contact_email" value="{{ organization.contact_email }}"><br>
+
+  <button type="submit">Save Changes</button>
+</form>
+
+<a href="{% url 'profile' %}">Cancel</a>

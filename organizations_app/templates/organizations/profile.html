@@ -1,0 +1,6 @@
+<h1>{{ organization.org_name }}</h1>
+<p>{{ organization.description }}</p>
+<p>Email: {{ organization.contact_email }}</p>
+
+<a href="{% url 'edit_profile' %}">Edit Profile</a> |
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>

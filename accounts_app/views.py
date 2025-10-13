@@ -23,7 +23,7 @@ def login_view(request, role):
                 try:
                     user.organization
                     login(request, user)
-                    return redirect('organization_dashboard')
+                    return redirect('dashboard')
                 except Organization.DoesNotExist:
                     messages.error(request, "This user is not an organization")
         else:
