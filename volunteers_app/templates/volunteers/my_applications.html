@@ -1,0 +1,33 @@
+{% extends 'volunteers/base_volunteer.html' %}
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>My Applications</h1>
+
+    {% if applications %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Task Title</th>
+                    <th>Organization</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.task.title }}</td>
+                    <td>{{ app.task.organization.org_name }}</td>
+                    <td>{{ app.status|capfirst }}</td>
+                    <td>{{ app.applied_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You haven’t applied for any tasks yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
