@@ -1,0 +1,15 @@
+{% extends 'volunteers/base_volunteer.html' %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Welcome, {{ volunteer.user.username }}</h1>
+    <div class="card">
+        <h2>Profile Information</h2>
+        <p><strong>Email:</strong> {{ volunteer.user.email }}</p>
+        <p><strong>Skills:</strong> {{ volunteer.skills|default:"Not specified" }}</p>
+        <p><strong>Availability:</strong> {{ volunteer.availability|default:"Not specified" }}</p>
+        <a href="{% url 'volunteer_edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+    </div>
+</div>
+{% endblock %}

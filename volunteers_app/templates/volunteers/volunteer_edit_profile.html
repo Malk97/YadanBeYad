@@ -1,0 +1,23 @@
+{% extends 'volunteers/base_volunteer.html' %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Edit Profile</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="skills">Skills:</label>
+            <textarea id="skills" name="skills" rows="3" class="form-control">{{ volunteer.skills }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="availability">Availability:</label>
+            <textarea id="availability" name="availability" rows="3" class="form-control">{{ volunteer.availability }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a href="{% url 'volunteer_profile' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
