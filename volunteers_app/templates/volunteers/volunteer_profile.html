@@ -9,7 +9,9 @@
         <p><strong>Email:</strong> {{ volunteer.user.email }}</p>
         <p><strong>Skills:</strong> {{ volunteer.skills|default:"Not specified" }}</p>
         <p><strong>Availability:</strong> {{ volunteer.availability|default:"Not specified" }}</p>
-        <a href="{% url 'volunteer_edit_profile' %}" class="btn btn-primary">Edit Profile</a>
-    </div>
+      
+    <div class='button_center'>
+        <a href="{% url 'volunteer_edit_profile' %}" class="button button-profile">Edit Profile</a>
+    </div></div>
 </div>
 {% endblock %}

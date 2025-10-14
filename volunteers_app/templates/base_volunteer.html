@@ -9,6 +9,8 @@
   <!-- Main CSS -->
   <link rel="stylesheet" href="{% static 'css/styless.css' %}">
   <link rel="stylesheet" href="{% static 'css/styless_organization.css' %}">
+  <link rel="stylesheet" href="{% static 'css/styles_volanteer.css' %}">
+
 
   <!-- Optional: icons/fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +23,6 @@
     <div class="logo">Yadan<span>BeYad</span></div>
     <nav>
       <a href="{% url 'volunteer_profile' %}" >View Profile</a>
-      <a href="{% url 'volunteer_edit_profile' %}">Edit Profile</a>
       <a href="{% url 'task_list' %}" >Browse Tasks</a>
       <a href="{% url 'my_applications' %}" >My Applications</a>
       <a href="{% url 'logout' %}">Logout</a>

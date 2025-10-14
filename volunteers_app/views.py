@@ -75,11 +75,14 @@ def volunteer_edit_profile(request):
     volunteer = get_object_or_404(Volunteer, user=request.user)
 
     if request.method == "POST":
+        email = request.POST.get("email", "")
         skills = request.POST.get("skills", "")
         availability = request.POST.get("availability", "")
 
+        # Update volunteer fields
         volunteer.skills = skills
         volunteer.availability = availability
+        volunteer.email=email
         volunteer.save()
 
         messages.success(request, "Your profile has been updated successfully.")
