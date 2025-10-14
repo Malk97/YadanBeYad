@@ -5,37 +5,33 @@
   gap: 10px;           
   margin : 20px 0px 20px 0px ; 
 }
-/* Container */
 .container_dasboard {
-  max-width: 1400px; /* كبرت العرض */
+  max-width: 1400px; 
   margin: 0 auto;
   padding: 30px;
   font-family: 'Roboto', sans-serif;
   background-color: #f8f9fa;
 }
 
-/* Grid للمهام */
 .task-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* خليها 2 أعمدة ثابتة */
-  gap: 30px; /* مسافة بين البطاقات */
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 30px; 
 }
 
-/* بطاقة المهمة */
 .task-card {
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   padding: 25px;
   transition: transform 0.3s ease;
-  font-size: 1.1rem; /* حجم أكبر شوي */
+  font-size: 1.1rem;
 }
 
 .task-card:hover {
   transform: translateY(-5px);
 }
 
-/* الأزرار والأنماط الباقية تبقى مثل ما هي */
 .container {
   max-width: 900px;
   margin: 40px auto;

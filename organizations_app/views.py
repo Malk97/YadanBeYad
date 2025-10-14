@@ -8,7 +8,7 @@ from django.core.validators import validate_email
 from django.contrib.auth.models import User
 from django.contrib.auth import logout
 from django.contrib import messages
-from tasks_app.models import Task  
+from tasks_app.models import Task , TaskApplication 
 from .models import Organization
 
 def signup_organization(request):
@@ -153,3 +153,22 @@ def delete_account(request):
         return redirect('home')  # Redirect to login page or homepage
 
     return redirect('profile')
+
+@login_required
+def applications_list(request):
+    organization = get_object_or_404(Organization, user=request.user)
+    applications = TaskApplication.objects.filter(task__organization=organization).select_related('volunteer', 'task')
+    return render(request, 'organizations/applications_list.html', {'applications': applications})
+
+@login_required
+def update_application_status(request, application_id, status):
+    application = get_object_or_404(TaskApplication, id=application_id, task__organization__user=request.user)
+    
+    if status not in ['Accepted', 'Rejected']:
+        messages.error(request, "Invalid status.")
+        return redirect('applications_list')
+
+    application.status = status
+    application.save()
+    messages.success(request, f"Application for '{application.task.title}' updated to {status}.")
+    return redirect('applications_list')
