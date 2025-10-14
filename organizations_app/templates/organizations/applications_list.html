@@ -1,0 +1,46 @@
+{% extends 'base_organization.html' %}
+{% block title %}Volunteer Applications{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Volunteer Applications</h2>
+
+    {% if applications %}
+    <table>
+        <thead>
+            <tr>
+                <th>Volunteer</th>
+                <th>Task</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.volunteer.user.username }}</td>
+                <td>{{ app.task.title }}</td>
+                <td>{{ app.applied_at|date:"M d, Y" }}</td>
+                <td class="status {{ app.status }}">{{ app.status }}</td>
+                <td class="action-buttons">
+                    <button onclick="confirmStatus({{ app.id }}, 'Accepted')">Accept</button>
+                    <button onclick="confirmStatus({{ app.id }}, 'Rejected')">Reject</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-applications">No applications have been received yet.</p>
+    {% endif %}
+</div>
+
+<script>
+function confirmStatus(appId, status) {
+    if (confirm(`Are you sure you want to mark this application as ${status}?`)) {
+        window.location.href = `/organizations/applications/${appId}/${status}/`;
+    }
+}
+</script>
+{% endblock %}

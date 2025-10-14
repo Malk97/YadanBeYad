@@ -10,4 +10,6 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('delete-task/<int:task_id>/', views.delete_task, name='delete_task'),
     path('delete-account/', views.delete_account, name='delete_account'),
+    path('applications/', views.applications_list, name='applications_list'),
+    path('applications/<int:application_id>/<str:status>/', views.update_application_status, name='update_application_status'),
 ]
