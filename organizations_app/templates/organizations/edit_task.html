@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'base_organization.html' %}
 {% block title %}Edit Opportunity{% endblock %}
 {% block content %}
 <div class="container">
@@ -6,8 +6,20 @@
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
+    <div class="button_center">
     <button type="submit">Save Changes</button>
     <a href="{% url 'dashboard' %}" class="button" style="background: #ccc; color: #333;">Cancel</a>
+    </div>
   </form>
-</div>
+  <hr>
+  <div class="modal-body">
+      <div id="modal-body_botton">
+        Are you sure you want to delete <strong>{{ task.title }}</strong>? This action cannot be undone. :(</div>
+        <form method="POST" action="{% url 'delete_task' task.id %}">
+          {% csrf_token %}
+          <div class="button_center">
+          <button type="submit" class="btn btn-danger">Yes, Delete</button>
+          </div>
+        </form>
+  </div>
 {% endblock %}

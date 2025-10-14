@@ -7,4 +7,8 @@ urlpatterns = [
     path('edit_profile/', views.edit_profile, name='edit_profile'),
     path('post_task/', views.post_task, name='post_task'),
     path('edit_task/<int:task_id>/', views.edit_task, name='edit_task'), 
+    path('logout/', views.logout_view, name='logout'),
+    path('delete-task/<int:task_id>/', views.delete_task, name='delete_task'),
+
+
 ]

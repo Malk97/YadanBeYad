@@ -1,10 +1,12 @@
 # organizations_app/views.py
 from django.contrib.auth.password_validation import validate_password
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from .forms import OrganizationSignupForm , TaskForm
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.contrib.auth.models import User
+from django.contrib.auth import logout
 from django.contrib import messages
 from tasks_app.models import Task  
 from .models import Organization
@@ -116,8 +118,23 @@ def edit_task(request, task_id):
         form = TaskForm(request.POST, instance=task)
         if form.is_valid():
             form.save()
-            return redirect('dashboard')  # redirect after saving
+            return redirect('dashboard') 
     else:
         form = TaskForm(instance=task)
     
     return render(request, 'organizations/edit_task.html', {'form': form, 'task': task})
+
+def logout_view(request):
+    logout(request)
+    return redirect('home')
+
+
+@login_required
+def delete_task(request, task_id):
+    task = get_object_or_404(Task, id=task_id, organization__user=request.user)
+    if request.method == 'POST':
+        task.delete()
+        messages.success(request, f'Task "{task.title}" deleted successfully.')
+        return redirect('dashboard')
+
+    return render(request, 'organizations/delete_task.html', {'task': task})
