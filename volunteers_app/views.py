@@ -88,4 +88,30 @@ def volunteer_edit_profile(request):
     return render(request, "volunteers/volunteer_edit_profile.html", {"volunteer": volunteer})
 
 
+@login_required
+def task_list(request):
+    tasks = Task.objects.filter(status="open")  # show only open tasks
+    return render(request, "volunteers/task_list.html", {"tasks": tasks})
+
+
+@login_required
+def my_applications(request):
+    volunteer = get_object_or_404(Volunteer, user=request.user)
+    applications = TaskApplication.objects.filter(volunteer=volunteer).select_related("task", "task__organization")
+    return render(request, "volunteers/my_applications.html", {"applications": applications})
+
+
+@login_required
+def apply_task(request, task_id):
+    volunteer = get_object_or_404(Volunteer, user=request.user)
+    task = get_object_or_404(Task, id=task_id)
+
+    if TaskApplication.objects.filter(volunteer=volunteer, task=task).exists():
+        messages.warning(request, "You have already applied for this task.")
+        return redirect("task_list")
+
+    TaskApplication.objects.create(task=task, volunteer=volunteer, status="pending")
+
+    messages.success(request, "Your application has been submitted successfully.")
+    return redirect("my_applications")
 
