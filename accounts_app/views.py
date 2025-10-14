@@ -15,7 +15,7 @@ def login_view(request, role):
             if role == 'volunteer':
                 if hasattr(user, 'volunteer'):
                     login(request, user)
-                    return redirect('volunteer_dashboard')
+                    return redirect('task_list')
                 else:
                     messages.error(request, "This account is not registered as a volunteer.")
             elif role == 'organization':
