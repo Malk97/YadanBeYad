@@ -90,3 +90,28 @@ def apply_task(request, task_id):
         TaskApplication.objects.create(task=task, volunteer=volunteer, status='Pending')
         return redirect('volunteer_dashboard')
     return render(request, 'volunteers_app/apply_task.html', {'task': task})
+
+def volunteer_dashboard(request):
+    volunteer = get_object_or_404(Volunteer, user=request.user)
+    tasks = Task.objects.filter(status='open')
+    applications = TaskApplication.objects.filter(volunteer=volunteer)
+    return render(request, 'volunteers/dashboard.html', {
+        'volunteer': volunteer,
+        'tasks': tasks,
+        'applications': applications
+    })
+
+def apply_for_task(request, task_id):
+    volunteer = get_object_or_404(Volunteer, user=request.user)
+    task = get_object_or_404(Task, id=task_id)
+    from tasks_app.models import TaskApplication
+    application, created = TaskApplication.objects.get_or_create(
+        volunteer=volunteer,
+        task=task,
+        defaults={'status': 'Pending'}
+    )
+    if not created:
+        messages.warning(request, "You have already applied for this task.")
+    else:
+        messages.success(request, f"You have applied for '{task.title}' successfully!")
+    return redirect('volunteer_dashboard')
