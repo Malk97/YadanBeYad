@@ -9,6 +9,7 @@ from .forms import VolunteerSignupForm
 from django.contrib.auth import logout
 from django.contrib import messages
 from .models import Volunteer
+from tasks_app.models import Task
 
 
 def signup_volunteer(request):
@@ -93,9 +94,8 @@ def volunteer_edit_profile(request):
 
 @login_required
 def task_list(request):
-    tasks = Task.objects.filter(status="open")  # show only open tasks
-    return render(request, "volunteers/task_list.html", {"tasks": tasks})
-
+    tasks = Task.objects.filter()  # Only show open tasks
+    return render(request, 'volunteers/task_list.html', {'tasks': tasks})
 
 @login_required
 def my_applications(request):

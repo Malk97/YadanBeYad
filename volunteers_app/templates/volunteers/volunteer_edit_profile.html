@@ -22,8 +22,10 @@
             <textarea id="availability" name="availability" rows="3" class="form-control">{{ volunteer.availability }}</textarea>
         </div>
 
-        <button type="submit" class="btn btn-success">Save Changes</button>
-        <a href="{% url 'volunteer_profile' %}" class="btn btn-secondary">Cancel</a>
+        <div class='button_center'>
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <a href="{% url 'volunteer_profile' %}" class="button button-profile">Cancel</a>
+        </div>
     </form>
 </div>
 {% endblock %}
