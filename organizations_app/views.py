@@ -1,11 +1,13 @@
 # organizations_app/views.py
+from django.contrib.auth.password_validation import validate_password
 from django.shortcuts import render, redirect, get_object_or_404
+from .forms import OrganizationSignupForm , TaskForm
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .forms import OrganizationSignupForm , TaskForm
+from tasks_app.models import Task  
 from .models import Organization
-from .models import Organization
-from tasks_app.models import Task  # assuming you have a Task model
 
 def signup_organization(request):
     if request.method == 'POST':
@@ -22,7 +24,30 @@ def signup_organization(request):
         if User.objects.filter(username=username).exists():
             messages.error(request, "Username already exists")
             return redirect('signup_organization')
-
+        
+        if len(password1)<8:
+            messages.error(request,"password less than 8")
+            return redirect('signup_organization')
+        try:
+            validate_password(password1)
+        except ValidationError as e:
+            for error in e.messages:
+                messages.error(request, error)
+            return redirect('signup_organization')
+        
+        if not email:
+            messages.error(request, "Please, Enter your email")
+            return redirect('signup_organization')
+        try:
+            validate_email(email)
+        except ValidationError:
+            messages.error(request, "Email is not valid")
+            return redirect('signup_organization')
+        
+        if User.objects.filter(email=email).exists():
+            messages.error(request, "This email already exists.")
+            return redirect('signup_organization')
+        
         user = User.objects.create_user(username=username, email=email, password=password1)
         user.save()
 
@@ -35,7 +60,6 @@ def signup_organization(request):
 
     form = OrganizationSignupForm()
     return render(request, 'accounts_app/signup_organization.html', {'form': form})
-
 
 def dashboard(request):
     # Example: show all tasks posted by this organization
@@ -71,17 +95,20 @@ def post_task(request):
         title = request.POST.get('title')
         description = request.POST.get('description')
         location = request.POST.get('location')
+        duration_estimate=request.POST.get('duration_estimate')
+        status=request.POST.get('status')
 
         Task.objects.create(
             organization=organization,
             title=title,
             description=description,
-            location=location
+            location=location,
+            duration_estimate=duration_estimate,
+            status=status
         )
         return redirect('dashboard')
 
     return render(request, 'organizations/post_task.html')
-
 
 def edit_task(request, task_id):
     task = get_object_or_404(Task, id=task_id)

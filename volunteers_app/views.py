@@ -1,10 +1,14 @@
+from django.contrib.auth.password_validation import validate_password
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from .models import Volunteer
+from django.core.exceptions import ValidationError
 from tasks_app.models import Task, TaskApplication
+from django.core.validators import validate_email
 from django.contrib.auth.models import User
-from django.contrib import messages
 from .forms import VolunteerSignupForm
+from django.contrib import messages
+from .models import Volunteer
+
 
 def signup_volunteer(request):
     if request.method == 'POST':
@@ -21,6 +25,32 @@ def signup_volunteer(request):
         if User.objects.filter(username=username).exists():
             messages.error(request, "Username already exists")
             return redirect('signup_volunteer')
+
+        if len(password1)<8:
+            messages.error(request,"password less than 8")
+            return redirect('signup_volunteer')
+        try:
+            validate_password(password1)
+        except ValidationError as e:
+            for error in e.messages:
+                messages.error(request, error)
+            return redirect('signup_volunteer')
+        
+        if not email:
+            messages.error(request, "Please, Enter your email")
+            return redirect('signup_volunteer')
+        try:
+            validate_email(email)
+        except ValidationError:
+            messages.error(request, "Email is not valid")
+            return redirect('signup_volunteer')
+        
+        if User.objects.filter(email=email).exists():
+            messages.error(request, "This email already exists.")
+            return redirect('signup_volunteer')
+
+
+
 
         user = User.objects.create_user(username=username, email=email, password=password1)
         user.save()
