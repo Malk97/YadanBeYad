@@ -1,6 +1,24 @@
-<h1>{{ organization.org_name }}</h1>
-<p>{{ organization.description }}</p>
-<p>Email: {{ organization.contact_email }}</p>
+{% extends 'base_organization.html' %}
 
-<a href="{% url 'edit_profile' %}">Edit Profile</a> |
-<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+{% block title %}Profile - {{ organization.org_name }}{% endblock %}
+{% block content %}
+
+<div class="container_profile">
+
+  <h1 id="h1_organizationuser">{{ organization.user }}</h1>
+
+  <h4> <strong id="org-nameStrong" >Organization Name:</strong></h4>
+  <p>{{ organization.org_name}}</p>
+
+  <h4> <strong id="org-nameStrong" >Organization Description:</strong></h4>
+  <p>{{ organization.description|default:"No description provided." }}</p>
+
+  <h4> <strong id="org-nameStrong" >Email:</strong></h4>
+  <p>{{ organization.email}}</p>
+
+  <div class="button_center">
+  <a href="{% url 'edit_profile' %}" class="button_profile">Edit Profile</a>
+  </div>
+</div>
+{% endblock %}
+

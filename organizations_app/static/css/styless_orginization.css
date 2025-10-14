@@ -1,0 +1,160 @@
+
+header {
+    background-color: #ffffff;
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.action-buttons {
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 2fr));
+    gap: 1.5rem;
+}
+
+.task-card {
+    background-color: var(--white);
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.task-card h4 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.task-card p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+}
+
+.task-status {
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.task-status.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.task-status.completed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.task-status.cancelled {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.no-tasks {
+    text-align: center;
+    font-style: italic;
+    margin-top: 2rem;
+    color: #777;
+}
+
+/* Small button variant */
+.button.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+
+.container_dasboard {
+    background: var(--white);
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 900px;
+    width: 100%;
+}
+
+.container_profile{
+    background: var(--white);
+    padding: 4rem 4rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+}
+.button_profile{
+    background-color: var(--primary);
+    color: var(--white);
+    margin-top: 0.7rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+}
+#org-name {
+  font-size: 20px;
+  color: #333;
+}
+
+#org-nameStrong{
+  font-size: 20px;
+  color: #333;
+
+}
+#h1_organizationuser{
+    color: #006b3c;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* === Select Dropdown Styling === */
+select {
+    width: 100%;
+    padding: 3rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 0.3rem;
+    background-color: #fff;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.3s ease;
+}
+
+select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 4px rgba(0, 107, 60, 0.2);
+}
+
+select option[disabled] {
+    color: #aaa;
+}
+
+select option {
+    padding: 0.5rem;
+}
+
+.button_center{
+  display: flex;
+  justify-content: center;
+  align-items: center;    
+  gap: 10px;           
+  margin-top: 30px; 
+
+}

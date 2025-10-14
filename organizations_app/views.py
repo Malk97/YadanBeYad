@@ -62,7 +62,6 @@ def signup_organization(request):
     return render(request, 'accounts_app/signup_organization.html', {'form': form})
 
 def dashboard(request):
-    # Example: show all tasks posted by this organization
     organization = Organization.objects.get(user=request.user)
     tasks = Task.objects.filter(organization=organization)
     return render(request, 'organizations/dashboard.html', {'organization': organization, 'tasks': tasks})
@@ -77,11 +76,11 @@ def edit_profile(request):
     if request.method == 'POST':
         org_name = request.POST.get('org_name')
         description = request.POST.get('description')
-        contact_email = request.POST.get('contact_email')
+        email = request.POST.get('email')
 
         organization.org_name = org_name
         organization.description = description
-        organization.contact_email = contact_email
+        organization.email = email
         organization.save()
 
         return redirect('profile')

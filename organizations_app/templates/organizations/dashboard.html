@@ -1,21 +1,35 @@
-<h1>{{ organization.org_name }} Dashboard</h1>
-<a href="{% url 'post_task' %}">Post a new task</a> |
-<a href="{% url 'profile' %}">View Profile</a>
+{% extends 'base_organization.html' %}
 
-<h2>Your Tasks:</h2>
-<ul>
-  {% for task in tasks %}
-    <li>{{ task.title }} - {{ task.location }}</li>
-  {% empty %}
-    <li>No tasks yet.</li>
-  {% endfor %}
-</ul>
+{% block title %} {{ organization.org_name }} - Dashboard {% endblock %}
 
-{% for task in tasks %}
-  <p>
-    <strong>{{ task.title }}</strong> - {{ task.status }}
-    <a href="{% url 'edit_task' task.id %}">Edit</a>
-  </p>
-{% endfor %}
+{% block content %}
 
+<div class="container_dasboard">
+  <h2>{{ organization.org_name }} Dashboard</h2>
 
+  <h3>Volunteer Opportunities You Have Created</h3>
+
+  {% if tasks %}
+    <div class="task-grid">
+      {% for task in tasks %}
+        <div class="task-card">
+          <h4>{{ task.title }}</h4>
+          <p><strong>Location:</strong> {{ task.location }}</p>
+          <p><strong>Status:</strong> 
+            <span class="task-status {{ task.status|lower }}">{{ task.status }}</span>
+          </p>
+          <a href="{% url 'edit_task' task.id %}" class="button small">Edit Opportunity</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-tasks">No tasks yet. Start by posting one!</p>
+  {% endif %}
+
+  <div class="button_center">
+  <a href="{% url 'post_task' %}" class="button_profile">Add Opportunity</a>
+  </div>
+  </div>
+</div>
+
+{% endblock %}
