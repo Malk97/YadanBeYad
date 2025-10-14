@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Yadan Be Yad{% endblock %}</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{% static 'css/styless.css' %}">
+  <link rel="stylesheet" href="{% static 'css/styless_organization.css' %}">
+
+  <!-- Optional: icons/fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Yadan<span>BeYad</span></div>
+    <nav>
+      <a href="{% url 'volunteers/volunteer_dashboard' %}">Dashboard</a>
+      <a href="{% url 'volunteers/volunteer_profile' %}" >View Profile</a>
+      <a href="{% url 'volunteers/volunteer_edit_profile' %}">Edit Profile</a>
+      <a href="{% url 'volunteers/task_list' %}" >Browse Tasks</a>
+      <a href="{% url 'volunteers/my_applications' %}" >My Applications</a>
+      <a href="{% url 'volunteers/logout' %}">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Yadan Be Yad. All rights reserved.</p>
+  </footer>
+</body>
+</html>

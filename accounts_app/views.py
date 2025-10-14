@@ -1,5 +1,6 @@
 from django.contrib.auth import authenticate, login
 from django.shortcuts import render, redirect
+from django.contrib.auth import logout
 from django.contrib import messages
 
 
@@ -28,3 +29,7 @@ def login_view(request, role):
 
     return render(request, 'accounts_app/login.html', {'role': role})
 
+# ---------- LOGOUT ----------
+def logout_view(request):
+    logout(request)
+    return redirect('home')  

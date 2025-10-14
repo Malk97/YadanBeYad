@@ -6,6 +6,7 @@ from tasks_app.models import Task, TaskApplication
 from django.core.validators import validate_email
 from django.contrib.auth.models import User
 from .forms import VolunteerSignupForm
+from django.contrib.auth import logout
 from django.contrib import messages
 from .models import Volunteer
 
@@ -49,15 +50,14 @@ def signup_volunteer(request):
             messages.error(request, "This email already exists.")
             return redirect('signup_volunteer')
 
-
-
-
         user = User.objects.create_user(username=username, email=email, password=password1)
         user.save()
 
         volunteer = form.save(commit=False)
         volunteer.user = user
+        volunteer.email = email  
         volunteer.save()
+
 
         messages.success(request, "Volunteer account created successfully")
         return redirect('login', role='volunteer')
@@ -66,52 +66,26 @@ def signup_volunteer(request):
     return render(request, 'accounts_app/signup_volunteer.html', {'form': form})
 
 @login_required
-def profile_view(request):
-    volunteer, _ = Volunteer.objects.get_or_create(user=request.user)
-    if request.method == 'POST':
-        form = VolunteerSignupForm(request.POST, instance=volunteer)
-        if form.is_valid():
-            form.save()
-            return redirect('volunteer_profile')
-    else:
-        form = VolunteerSignupForm(instance=volunteer)
-    return render(request, 'volunteers_app/edit_profile.html', {'form': form})
+def volunteer_profile(request):
+    volunteer = get_object_or_404(Volunteer, user=request.user)
+    return render(request, "volunteers/volunteer_profile.html", {"volunteer": volunteer})
 
 @login_required
-def dashboard_view(request):
-    tasks = Task.objects.all()
-    return render(request, 'volunteers_app/volunteer_dashboard.html', {'tasks': tasks})
-
-@login_required
-def apply_task(request, task_id):
+def volunteer_edit_profile(request):
     volunteer = get_object_or_404(Volunteer, user=request.user)
-    task = get_object_or_404(Task, id=task_id)
-    if request.method == 'POST':
-        TaskApplication.objects.create(task=task, volunteer=volunteer, status='Pending')
-        return redirect('volunteer_dashboard')
-    return render(request, 'volunteers_app/apply_task.html', {'task': task})
 
-def volunteer_dashboard(request):
-    volunteer = get_object_or_404(Volunteer, user=request.user)
-    tasks = Task.objects.filter(status='open')
-    applications = TaskApplication.objects.filter(volunteer=volunteer)
-    return render(request, 'volunteers/dashboard.html', {
-        'volunteer': volunteer,
-        'tasks': tasks,
-        'applications': applications
-    })
+    if request.method == "POST":
+        skills = request.POST.get("skills", "")
+        availability = request.POST.get("availability", "")
 
-def apply_for_task(request, task_id):
-    volunteer = get_object_or_404(Volunteer, user=request.user)
-    task = get_object_or_404(Task, id=task_id)
-    from tasks_app.models import TaskApplication
-    application, created = TaskApplication.objects.get_or_create(
-        volunteer=volunteer,
-        task=task,
-        defaults={'status': 'Pending'}
-    )
-    if not created:
-        messages.warning(request, "You have already applied for this task.")
-    else:
-        messages.success(request, f"You have applied for '{task.title}' successfully!")
-    return redirect('volunteer_dashboard')
+        volunteer.skills = skills
+        volunteer.availability = availability
+        volunteer.save()
+
+        messages.success(request, "Your profile has been updated successfully.")
+        return redirect("volunteer_profile")
+
+    return render(request, "volunteers/volunteer_edit_profile.html", {"volunteer": volunteer})
+
+
+

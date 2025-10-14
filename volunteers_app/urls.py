@@ -2,7 +2,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('profile/', views.profile_view, name='volunteer_profile'),
-    path('dashboard/', views.dashboard_view, name='volunteer_dashboard'),
-    path('apply/<int:task_id>/', views.apply_task, name='apply_task'),
+    path('profile/', views.volunteer_profile, name='volunteer_profile'),
+    path('edit_profile/', views.volunteer_edit_profile, name='volunteer_edit_profile'),
+    path('tasks/', views.task_list, name='task_list'),
+    path('applications/', views.my_applications, name='my_applications'),
+    path('apply_task/<int:task_id>/', views.apply_task, name='apply_task'),
 ]

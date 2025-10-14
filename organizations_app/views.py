@@ -49,12 +49,13 @@ def signup_organization(request):
         if User.objects.filter(email=email).exists():
             messages.error(request, "This email already exists.")
             return redirect('signup_organization')
-        
+
         user = User.objects.create_user(username=username, email=email, password=password1)
         user.save()
 
         org = form.save(commit=False)
         org.user = user
+        org.email = email  
         org.save()
 
         messages.success(request, "Organization account created successfully")
