@@ -142,7 +142,7 @@ select {
   justify-content: center;
   align-items: center;    
   gap: 10px;           
-  margin : -20px 0px 20px 0px ; 
+  margin : 20px 0px 20px 0px ; 
 
 }
 .modal-body {
@@ -150,6 +150,6 @@ select {
 }
 
 #modal-body_botton{
-        margin-bottom: -2rem;
+        margin-bottom: 2rem;
 
 }

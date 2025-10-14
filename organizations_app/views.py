@@ -138,3 +138,17 @@ def delete_task(request, task_id):
         return redirect('dashboard')
 
     return render(request, 'organizations/delete_task.html', {'task': task})
+
+@login_required
+def delete_account(request):
+    organization = request.user.organization  # Assuming OneToOneField to User
+
+    if request.method == 'POST':
+        # Delete the organization and associated user
+        user = request.user
+        organization.delete()
+        user.delete()
+        messages.success(request, "Your account has been deleted successfully.")
+        return redirect('home')  # Redirect to login page or homepage
+
+    return redirect('profile')

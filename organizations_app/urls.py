@@ -9,6 +9,5 @@ urlpatterns = [
     path('edit_task/<int:task_id>/', views.edit_task, name='edit_task'), 
     path('logout/', views.logout_view, name='logout'),
     path('delete-task/<int:task_id>/', views.delete_task, name='delete_task'),
-
-
+    path('delete-account/', views.delete_account, name='delete_account'),
 ]

@@ -19,6 +19,19 @@
   <div class="button_center">
   <a href="{% url 'edit_profile' %}" class="button_profile">Edit Profile</a>
   </div>
-</div>
+  <hr>
+
+  <div class="modal-body">
+        Are you sure you want to delete your account <strong>{{ organization.org_name }}</strong>? 
+        This action cannot be undone.
+      </div>
+      <div class="modal-footer">
+        <form method="POST" action="{% url 'delete_account' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        </form>
+      </div>
+    </div>
+
 {% endblock %}
 

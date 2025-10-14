@@ -13,9 +13,6 @@ class OrganizationSignupForm(forms.ModelForm):
     class Meta:
         model = Organization
         fields = ['org_name', 'description']
-
-
-# 🧩 New form for posting/editing tasks
 class TaskForm(forms.ModelForm):
     class Meta:
         model = Task
