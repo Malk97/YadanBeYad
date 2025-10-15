@@ -56,6 +56,7 @@ def signup_volunteer(request):
 
         volunteer = form.save(commit=False)
         volunteer.user = user
+        volunteer.save()
         volunteer.email = email  
         volunteer.save()
 
@@ -110,11 +111,11 @@ def apply_task(request, task_id):
     task = get_object_or_404(Task, id=task_id)
 
     if TaskApplication.objects.filter(volunteer=volunteer, task=task).exists():
-        messages.warning(request, "You have already applied for this task.")
+        #messages.warning(request, "You have already applied for this task.")
         return redirect("task_list")
 
     TaskApplication.objects.create(task=task, volunteer=volunteer, status="pending")
 
-    messages.success(request, "Your application has been submitted successfully.")
+    #messages.success(request, "Your application has been submitted successfully.")
     return redirect("my_applications")
 

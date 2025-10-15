@@ -8,11 +8,7 @@ class Task(models.Model):
     organization = models.ForeignKey(Organization, on_delete=models.CASCADE)
     title = models.CharField(max_length=255)
     description = models.TextField()
-    required_skills = models.TextField()
     duration_estimate = models.IntegerField()
-    is_remote = models.BooleanField(default=False)
-    status = models.CharField(max_length=50)
-    created_at = models.DateTimeField(auto_now_add=True)
     location = models.CharField(max_length=255, blank=True, null=True)
     duration_estimate = models.CharField(max_length=255, blank=True, null=True)
     status = models.CharField(

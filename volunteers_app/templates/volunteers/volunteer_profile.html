@@ -2,16 +2,18 @@
 {% block title %}My Profile{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Welcome, {{ volunteer.user.username }}</h1>
-    <div class="card">
-        <h2>Profile Information</h2>
-        <p><strong>Email:</strong> {{ volunteer.user.email }}</p>
-        <p><strong>Skills:</strong> {{ volunteer.skills|default:"Not specified" }}</p>
-        <p><strong>Availability:</strong> {{ volunteer.availability|default:"Not specified" }}</p>
-      
-        <div class='button_center'>
-            <a href="{% url 'volunteer_edit_profile' %}" class="button button-profile">Edit Profile</a>
+<div class="container_profile">
+    <h1 id="h1_organizationuser">Welcome, {{ volunteer.user.username }}</h1>
+
+    <div class="task-card-profile">
+        <h2 style="text-align: center; margin-bottom: 20px;">Profile Information</h2>
+        <hr>
+        <p><strong id="org-nameStrong">Email:</strong> {{ volunteer.user.email }}</p>
+        <p><strong id="org-nameStrong">Skills:</strong> {{ volunteer.skills|default:"Not specified" }}</p>
+        <p><strong id="org-nameStrong">Availability:</strong> {{ volunteer.availability|default:"Not specified" }}</p>
+
+        <div class="button_center">
+            <a href="{% url 'volunteer_edit_profile' %}" class="btn">Edit Profile</a>
         </div>
     </div>
 </div>

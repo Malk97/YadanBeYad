@@ -1,77 +1,176 @@
-.button_center{
-  display: flex;
-  justify-content: center;
-  align-items: center;    
-  gap: 10px;           
-  margin : 20px 0px 20px 0px ; 
-}
+/* ===============================
+   Layout Containers
+================================= */
+
 .container_dasboard {
-  max-width: 1400px; 
-  margin: 0 auto;
-  padding: 30px;
-  font-family: 'Roboto', sans-serif;
-  background-color: #f8f9fa;
-}
-
-.task-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); 
-  gap: 30px; 
-}
-
-.task-card {
-  background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  padding: 25px;
-  transition: transform 0.3s ease;
-  font-size: 1.1rem;
-}
-
-.task-card:hover {
-  transform: translateY(-5px);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .container {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  border-radius: 12px;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px 20px 20px 20px;
+    font-family: 'Roboto', sans-serif;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 12px;
 }
+
+
+/* ===============================
+   Headings
+================================= */
 
 h1 {
-  text-align: center;
-  color: #2c3e50;
-  margin-bottom: 30px;
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 30px;
 }
 
+
+/* ===============================
+   Task Cards Grid
+================================= */
+
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 2fr));
+    gap: 5rem;
+}
+
+.task-card {
+    background-color: var(--white);
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.task-card-profile {
+    background-color: #ffffff;
+    width: 600px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 25px 25px 25px 25px;
+    margin:25px 25px 25px 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 1.05rem;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.task-card h4 {
+    color: black;
+    margin-bottom:primary 0.5rem;
+    font-weight: bold;
+}
+
+.task-card p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+    padding-bottom: 5px;
+}
+
+
+
+/* ===============================
+   Tables
+================================= */
+
 .table {
-  width: 100%;
-  border-collapse: collapse;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
 }
 
 .table thead tr {
-  background-color: #2980b9;
-  color: white;
-  font-weight: bold;
+    background-color: #006b3c;
+    color: white;
+    font-weight: bold;
 }
 
 .table th, .table td {
-  padding: 12px 15px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
 }
 
 .table tbody tr:hover {
-  background-color: #f1f1f1;
+    background-color: #f1f1f1;
 }
 
+
+/* ===============================
+   Buttons and Actions
+================================= */
+
+.button_center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+button, .btn {
+    background-color: #006b3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    
+}
+
+button:hover, .btn:hover {
+    background-color: #004f2b;
+}
+.same-width {
+    min-width: 150px;  
+    text-align: center;
+    margin-top: -20px;
+    font-size: 1.1rem;
+}
+
+
+/* ===============================
+   Paragraphs and Empty States
+================================= */
+
 p {
-  text-align: center;
-  font-size: 1.1rem;
-  color: #555;
-  margin-top: 50px;
+    text-align: left;
+    font-size: 1.1rem;
+    color: #555;
+    margin-top: 50px;
+}
+
+/* ===============================
+   form-group and lable 
+================================= */
+.form-group{
+    padding: 0px 20px 20px 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#email ,#availability ,#skills{
+        font-size: 1.1rem;
+}
+#org-nameStrong {
+    font-size: 20px;
+    color: #333;
 }

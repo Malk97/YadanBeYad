@@ -3,24 +3,26 @@
 {% block title %}Browse Tasks{% endblock %}
 
 {% block content %}
-
 <div class="container_dasboard">
-    <h1>Available Volunteer Opportunity</h1>
+    <h1>Available Volunteer Opportunities</h1>
 
     {% if tasks %}
         <div class="task-grid">
             {% for task in tasks %}
-                <div class="task-card">
-                    <h3>{{ task.title }}</h3>
-                    <hr>
-                    <p><strong>Organization:</strong> {{ task.organization.org_name }}</p>
-                    <p><strong>Description:</strong> {{ task.description }}</p>
-                    <p><strong>Required Skills:</strong> {{ task.required_skills }}</p>
-                    <p><strong>Duration:</strong> {{ task.duration_estimate }}</p>
-                    <div class='button_center'>
-                        <a href="{% url 'apply_task' task.id%}" class="button button-profile">Apply</a>
+                {% if task.status == "open" or task.status == "in_progress" %}
+                    <div class="task-card">
+                        <h3>{{ task.title }}</h3>
+                        <hr>
+                        <p><strong>Organization:</strong> {{ task.organization.org_name }}</p>
+                        <p><strong>Description:</strong> {{ task.description }}</p>
+                        <p><strong>Required Skills:</strong> {{ task.required_skills }}</p>
+                        <p><strong>Duration:</strong> {{ task.duration_estimate }}</p>
+
+                        <div class='button_center'>
+                            <a href="{% url 'apply_task' task.id %}" class="button button-profile">Apply</a>
+                        </div>
                     </div>
-                </div>
+                {% endif %}
             {% endfor %}
         </div>
     {% else %}
@@ -28,6 +30,3 @@
     {% endif %}
 </div>
 {% endblock %}
-        
-            
-        

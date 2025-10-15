@@ -1,4 +1,38 @@
+/* ===============================
+   General Layout + Containers
+================================= */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', sans-serif;
+}
 
+.container_dasboard {
+    background: var(--white);
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 900px;
+    width: 100%;
+}
+
+.container_profile {
+    background: var(--white);
+    padding: 4rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+}
+
+
+/* ===============================
+   Header
+================================= */
 header {
     background-color: #ffffff;
     color: var(--white);
@@ -8,13 +42,99 @@ header {
     align-items: center;
 }
 
-.action-buttons {
-    margin-bottom: 1.5rem;
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+
+/* ===============================
+   Typography & Headings
+================================= */
+#h1_organizationuser {
+    color: #006b3c;
+    margin-bottom: 1rem;
+    text-align: center;
 }
 
+#org-name,
+#org-nameStrong {
+    font-size: 20px;
+    color: #333;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+
+/* ===============================
+   Tables
+================================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background-color: #006b3c;
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+
+/* ===============================
+   Buttons
+================================= */
+button {
+    background-color: #006b3c;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    margin-right: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #195b3e;
+}
+
+.button.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.button_profile {
+    background-color: var(--primary);
+    color: var(--white);
+    margin-top: 0.7rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.button_center {
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    gap: 10px;           
+    margin: 20px 0;
+}
+
+
+/* ===============================
+   Task Cards & Grid
+================================= */
 .task-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 2fr));
@@ -23,7 +143,6 @@ header {
 
 .task-card {
     background-color: var(--white);
-    border: 1px solid #e0e0e0;
     border-left: 5px solid var(--primary);
     border-radius: 10px;
     padding: 1.2rem 1.5rem;
@@ -32,9 +151,10 @@ header {
 }
 
 .task-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
 }
+
 
 .task-card h4 {
     color: var(--primary);
@@ -46,14 +166,18 @@ header {
     font-size: 0.95rem;
 }
 
+
+/* ===============================
+   Task Status Badges
+================================= */
 .task-status {
     font-weight: 600;
     padding: 0.2rem 0.5rem;
     border-radius: 4px;
 }
 
-.task-status.pending {
-    background-color: #fff3cd;
+.task-status.in_progress {
+    background-color: #f3d77c;
     color: #856404;
 }
 
@@ -62,9 +186,20 @@ header {
     color: #155724;
 }
 
-.task-status.cancelled {
+.task-status.open {
     background-color: #f8d7da;
     color: #721c24;
+}
+
+
+/* ===============================
+   Misc
+================================= */
+.action-buttons {
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .no-tasks {
@@ -74,56 +209,18 @@ header {
     color: #777;
 }
 
-/* Small button variant */
-.button.small {
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
+.modal-body {
+    margin-top: 1rem;
+}
+
+#modal-body_botton {
+    margin-bottom: 2rem;
 }
 
 
-.container_dasboard {
-    background: var(--white);
-    padding: 2rem 3rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    max-width: 900px;
-    width: 100%;
-}
-
-.container_profile{
-    background: var(--white);
-    padding: 4rem 4rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    max-width: 500px;
-    width: 100%;
-}
-.button_profile{
-    background-color: var(--primary);
-    color: var(--white);
-    margin-top: 0.7rem;
-    padding: 0.7rem 1.5rem;
-    border-radius: 6px;
-    text-decoration: none;
-    display: inline-block;
-}
-#org-name {
-  font-size: 20px;
-  color: #333;
-}
-
-#org-nameStrong{
-  font-size: 20px;
-  color: #333;
-
-}
-#h1_organizationuser{
-    color: #006b3c;
-    margin-bottom: 1rem;
-    text-align: center;
-}
-
-/* === Select Dropdown Styling === */
+/* ===============================
+   Select Dropdown Styling
+================================= */
 select {
     width: 100%;
     padding: 1rem;
@@ -135,72 +232,4 @@ select {
     color: #333;
     height: auto;
     transition: border-color 0.3s ease;
-}
-
-.button_center{
-  display: flex;
-  justify-content: center;
-  align-items: center;    
-  gap: 10px;           
-  margin : 20px 0px 20px 0px ; 
-
-}
-.modal-body {
-    margin-top: 1rem ;
-}
-
-#modal-body_botton{
-        margin-bottom: 2rem;
-
-}
-.container {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  font-family: 'Segoe UI', sans-serif;
-}
-
-h2 {
-  text-align: center;
-  margin-bottom: 30px;
-  color: #2c3e50;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-thead {
-  background-color: #3498db;
-  color: white;
-}
-
-th, td {
-  padding: 15px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
-tbody tr:hover {
-  background-color: #f5f5f5;
-}
-
-button {
-  background-color: #2980b9;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  margin-right: 5px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-button:hover {
-  background-color: #1c5980;
 }

@@ -170,5 +170,5 @@ def update_application_status(request, application_id, status):
 
     application.status = status
     application.save()
-    messages.success(request, f"Application for '{application.task.title}' updated to {status}.")
+    #messages.success(request, f"Application for '{application.task.title}' updated to {status}.")
     return redirect('applications_list')
