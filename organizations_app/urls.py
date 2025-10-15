@@ -12,4 +12,6 @@ urlpatterns = [
     path('delete-account/', views.delete_account, name='delete_account'),
     path('applications/', views.applications_list, name='applications_list'),
     path('applications/<int:application_id>/<str:status>/', views.update_application_status, name='update_application_status'),
+    path('volunteer/<int:volunteer_id>/', views.view_volunteer_profile, name='org_view_volunteer_profile'),
+
 ]

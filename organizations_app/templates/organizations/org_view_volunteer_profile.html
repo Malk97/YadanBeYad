@@ -1,0 +1,20 @@
+{% extends 'base_organization.html' %}
+{% block title %}Volunteer Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 id="profilevolunteer" >Volunteer Profile</h2>
+
+    <div class="profile-card">
+        <h3>{{ volunteer.user.username }}</h3>
+        <p><strong>Email:</strong> {{ volunteer.email }}</p>
+        <p><strong>Skills:</strong> {{ volunteer.skills|default:"No skills listed" }}</p>
+        <p><strong>Availability:</strong> {{ volunteer.availability|default:"Not specified" }}</p>
+    </div>
+
+    <div class='button_center'>
+    <button type="button" class="btn btn-secondary same-width" onclick="window.location.href='{% url 'applications_list' %}'">Back to Applications</button>
+    </div>
+</div>
+
+{% endblock %}

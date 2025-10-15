@@ -172,3 +172,9 @@ def update_application_status(request, application_id, status):
     application.save()
     #messages.success(request, f"Application for '{application.task.title}' updated to {status}.")
     return redirect('applications_list')
+
+from volunteers_app.models import Volunteer
+
+def view_volunteer_profile(request, volunteer_id):
+    volunteer = get_object_or_404(Volunteer, id=volunteer_id)
+    return render(request, 'organizations/org_view_volunteer_profile.html', {'volunteer': volunteer})

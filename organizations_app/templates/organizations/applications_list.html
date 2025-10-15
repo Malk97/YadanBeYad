@@ -19,7 +19,11 @@
         <tbody>
             {% for app in applications %}
             <tr>
-                <td>{{ app.volunteer.user.username }}</td>
+                <td>
+                    <a href="{% url 'org_view_volunteer_profile' app.volunteer.id %}" class="volunteer-link">
+                        {{ app.volunteer.user.username }}
+                    </a>
+                </td>
                 <td>{{ app.task.title }}</td>
                 <td>{{ app.applied_at|date:"M d, Y" }}</td>
                 <td class="status {{ app.status }}">{{ app.status }}</td>

@@ -63,7 +63,35 @@ h2 {
     margin-bottom: 30px;
     color: #2c3e50;
 }
+.button_center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
 
+button, .btn {
+    background-color: #006b3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    
+}
+
+button:hover, .btn:hover {
+    background-color: #004f2b;
+}
+.same-width {
+    min-width: 150px;  
+    text-align: center;
+    margin-top: -20px;
+    font-size: 1.1rem;
+}
 
 /* ===============================
    Tables
@@ -232,4 +260,27 @@ select {
     color: #333;
     height: auto;
     transition: border-color 0.3s ease;
+}
+
+.volunteer-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.volunteer-link:hover {
+    text-decoration: underline;
+}
+
+.profile-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#profilevolunteer{
+    font-size: 2rem;
+    color: #006b3c;
 }

@@ -14,8 +14,10 @@
     <label>Email:</label>
     <input type="email" name="email" value="{{ organization.email }}">
 
-    <button type="submit">Save Changes</button>
-    <a href="{% url 'profile' %}" class="button" style="background: #ccc; color: #333;">Cancel</a>
+    <div class='button_center'>
+      <button type="submit" class="btn btn-success same-width">Save Changes</button>
+      <button type="button" class="btn btn-secondary same-width" onclick="window.location.href='{% url 'profile' %}'">Cancel</button>
+    </div>
   </form>
 </div>
 {% endblock %}

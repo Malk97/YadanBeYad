@@ -56,7 +56,6 @@ def signup_volunteer(request):
 
         volunteer = form.save(commit=False)
         volunteer.user = user
-        volunteer.save()
         volunteer.email = email  
         volunteer.save()
 
@@ -119,3 +118,6 @@ def apply_task(request, task_id):
     #messages.success(request, "Your application has been submitted successfully.")
     return redirect("my_applications")
 
+def view_volunteer_profile(request, volunteer_id):
+    volunteer = get_object_or_404(Volunteer, id=volunteer_id)
+    return render(request, 'organizations_app/view_volunteer_profile.html', {'volunteer': volunteer})
